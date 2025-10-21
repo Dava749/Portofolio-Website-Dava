@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio — Muhammad Dava HAFIZ PERMANA</title>
+  <meta name="description" content="Portofolio Muhammad Dava — Mahasiswa Informatika" />
+  <style>
+    :root{
+      --bg:#04060a;
+      --panel: rgba(255,255,255,0.02);
+      --text:#E6F6F8;
+      --muted:#9FB6BD;
+      --blue:#0EA5FF;
+      --blue-dark:#0b7285;
+      --accent:#FFB03B; 
+      --radius:18px;
+      --gap:28px;
+      --max-w:1300px;
+    }
+
+    *{
+      box-sizing:border-box;margin:0;padding:0
+    }
+    
+    html,body{
+      height:100%
+    }
+    
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg,var(--bg),#070812 120%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      padding:22px;
+      display:flex;justify-content:center;
+    }
+
+    .page{
+      width:100%;
+      max-width:var(--max-w);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    header.site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;flex-direction:column;
+    }
+
+    .brand h1{
+      color:var(--blue);
+      font-size:36px;
+      letter-spacing:1px;
+    }
+
+    .brand p{
+      color:var(--muted);font-weight:600;font-size:14px
+    }
+
+    nav.topnav{
+      display:flex;gap:10px;align-items:center;
+    }
+
+    nav.topnav a{
+      display:inline-block;padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--text);
+      text-decoration:none;font-weight:700;font-size:13px;border:2px solid transparent;
+    }
+
+    nav.topnav a.active{
+      background:linear-gradient(90deg,var(--blue-dark),var(--blue));color:#00121a
+    }
+
+    main.site-main{
+      display:flex;gap:var(--gap);align-items:stretch;
+      min-height: calc(100vh - 220px); 
+    }
+
+    .left{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      align-items:flex-start;
+      padding:18px;
+    }
+
+    article.card{
+      width:100%;
+      background:transparent;
+      padding:6px 2px;
+    }
+
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+      width:100%;
+    }
+
+    .intro-title{
+      font-size:34px; 
+      color:var(--blue);
+      letter-spacing:0.6px;
+      margin-bottom:8px;
+    }
+
+    .intro-sub{
+      font-size:18px;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .about-text{
+      font-size:17px;
+      line-height:1.9;
+      color:var(--muted);
+      text-align:left;
+    }
+
+    h3.section{
+      margin-top:17px;
+      color:var(--blue);
+      font-size:18px;
+      margin-bottom:8px;
+    }
+
+    .name-highlight{
+      color:var(--accent);font-weight:900
+    }
+
+    ul.list{
+      list-style:none;padding-left:0;color:var(--muted);line-height:1.9
+    }
+
+    aside.right{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+      justify-content:flex-start;
+      padding:8px;
+    }
+
+    .photo-card{
+      width:100%;
+      height:100%;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(14,119,160,0.06), rgba(255,255,255,0.01));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+    }
+
+    .photo-wrap{
+      width:50%;
+      height:100%;
+      min-height:480px;
+      display:block;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .photo-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform-origin:center;
+      margin-top:-2px;
+    }
+
+    .bio-block{
+      width:69%;
+      padding:18px;
+      text-align:center;
+      background:transparent;
+    }
+
+    .bio-name{color:var(--blue);font-weight:900;font-size:16px}
+    .bio-sub{color:var(--muted);font-size:13px;margin-top:6px}
+
+    .contact-title{color:var(--blue);font-weight:700;margin-top:8px}
+    .social-list{display:flex;flex-direction:column;gap:0px;margin-top:12px}
+    .social-item{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:8px;border-radius:10px}
+
+    footer.site-footer{
+      margin-top:8px;padding:12px;border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--muted);text-align:center;box-shadow:0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    @media (max-width:980px){
+      .intro-title{font-size:30px}
+      main.site-main{flex-direction:column}
+      .photo-wrap{min-height:340px}
+      .left{order:2}
+      .right{order:1}
+    }
+
+    @media (max-width:560px){
+      .intro-title{font-size:24px}
+      .intro-sub{font-size:16px}
+      .about-text{font-size:15px}
+      .photo-wrap{min-height:220px}
+    }
+
+    a:focus, button:focus { outline:2px solid var(--blue); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <div class="page" role="document">
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <h1>PORTOFOLIO</h1>
+        <p>Mahasiswa Universitas Teknologi Yogyakarta</p>
+      </div>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#home">HOME</a>
+        <a href="#about" class="active">ABOUT ME</a>
+      </nav>
+    </header>
+
+    <main class="site-main" role="main">
+      <section class="left" aria-labelledby="about-heading">
+        <article class="card">
+          <div class="intro-title">KENALI <span class="name-highlight">DAVA</span></div>
+          <div class="intro-sub">Mahasiswa S1 Informatika</div>
+          <p id="about-heading" class="about-text">
+            Perkenalkan saya <strong class="name-highlight">Muhammad Dava Hafiz Permana</strong>, mahasiswa S1 Informatika. Saya aktif mengikuti kegiatan kampus dan kegiatan organisasi yang mengasah kemampuan komunikasi serta kerja sama tim. Saya tertarik dengan hal yang berkaitan pengembangan diri, desain UI, dan hal lain yang sekiranya dapat mengembangkan potensi diri atau softskill.
+          </p>
+        </article>
+
+        <article class="card" aria-labelledby="org-heading">
+          <h3 id="org-heading" class="section">ORGANISASI, PENGALAMAN</h3>
+          <ul class="list" aria-label="Daftar pengalaman">
+            <li>> Membuat Desain Aplikasi Donor Darah</li>
+            <li>> Top 6 Finalis Lomba Business Plan Universitas Negeri Yogyakarta</li>
+            <li>> Koordinator Divisi Perlengkapan Musyawarah Wilayah FKKMI 2025</li>
+            <li>> Staff Divisi Perlengkapan Kopma EXPO 2025</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="skill-heading">
+          <h3 id="skill-heading" class="section">KEMAMPUAN</h3>
+          <p class="muted"><strong>Soft Skills:</strong> Communication, Adaptability, Teamwork</p>
+          <p class="muted"><strong>Hard Skills:</strong> Figma (Basic), Capcut (Basic)</p>
+          <p style="margin-top:10px;color:var(--muted)"><strong>Interest:</strong> Graphic Design, UI/UX, Novel Writing<br><strong>Language:</strong> Indonesia (Native), English (Beginner), Japanese (Beginner)</p>
+        </article>
+      </section>
+
+      <aside class="right" role="complementary" aria-label="Foto dan kontak">
+        <div class="photo-card" role="region" aria-label="Foto besar">
+          <div class="photo-wrap">
+            <img src="WhatsApp_Image_2025-10-19_at_08.02.07-removebg-preview copy.png" alt="Foto Muhammad Dava">
+          </div>
+
+          <div class="bio-block">
+            <div class="bio-name">Muhammad Dava Hafiz Permana</div>
+            <div class="bio-sub">Boyolali, 04 Maret 2006</div>
+            <div class="contact-title">Contact & Social Media</div>
+            <div class="social-list">
+              <a class="social-item" href="https://wa.me/qr/KRQ5ZZAA2GEXK1" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:20px;height:20px"><path d="M20.52 3.478A11.863 11.863 0 0012 0C5.373 0 .013 5.373.013 12c0 2.118.55 4.18 1.592 5.991L0 24l6.246-1.633A11.927 11.927 0 0012 24c6.627 0 12-5.373 12-12 0-3.189-1.244-6.177-3.48-8.522z" fill="#25D366"/><path d="M18.35 15.39c-.27-.136-1.6-.79-1.85-.88-.247-.092-.427-.136-.607.136-.184.272-.72.88-.88 1.06-.16.184-.32.207-.59.07-.267-.136-1.12-.413-2.13-1.316-.79-.704-1.32-1.576-1.47-1.85-.15-.276-.016-.425.12-.56.124-.123.277-.32.414-.48.14-.166.186-.277.28-.46.094-.184.047-.345-.023-.48-.07-.138-.607-1.47-.83-2.02-.217-.544-.437-.47-.607-.48l-.518-.01c-.19 0-.5.07-.76.345-.258.276-.98.957-.98 2.33 0 1.372 1.002 2.7 1.142 2.888.14.19 1.97 3.01 4.77 4.22 1.74.76 2.48.86 3.37.695.54-.1 1.6-.65 1.82-1.28.22-.63.22-1.17.154-1.28-.06-.12-.22-.18-.49-.315z" fill="#fff"/></svg>
+                <span>WhatsApp</span>
+              </a>
+
+              <a class="social-item" href="https://www.instagram.com/meowdv_/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" fill="#E1306C"/><path d="M12 8.9a3.1 3.1 0 100 6.2 3.1 3.1 0 000-6.2z" fill="#fff"/></svg>
+                <span>Instagram</span>
+              </a>
+
+              <a class="social-item" href="https://youtube.com/@21_muhammaddavahafizperman74" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M23 7.2a3 3 0 00-2.1-2.13C19.31 4.5 12 4.5 12 4.5s-7.31 0-8.9.57A3 3 0 001.1 7.2 31.9 31.9 0 000 12a31.9 31.9 0 001.1 4.8 3 3 0 002.1 2.13c1.59.57 8.9.57 8.9.57s7.31 0 8.9-.57A3 3 0 0023 16.8 31.9 31.9 0 0024 12a31.9 31.9 0 00-1  -4.8z" fill="#FF0000"/><path d="M10 15V9l5 3-5 3z" fill="#fff"/></svg>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      “Fokus pada progres, bukan kesempurnaan. Selama kamu terus maju, sekecil apa pun langkahnya, kamu tetap berkembang.”
+    </footer>
+  </div>
+
+  <script>
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    const img = document.querySelector('.photo-wrap img');
+    if(img){
+      img.style.transition = 'transform 0.7s ease';
+      document.querySelector('.photo-card').addEventListener('mouseenter', ()=>{ img.style.transform = 'scale(1.04)'; });
+      document.querySelector('.photo-card').addEventListener('mouseleave', ()=>{ img.style.transform = 'scale(1)'; });
+    }
+  </script>
+</body>
+</html>
